@@ -1,0 +1,10 @@
+id: wptest
+name: WP Test Kitchen
+base_url: https://wp.test
+rate_limit_seconds: 2
+search:
+  strategy: wordpress
+  per_page: 10
+  url_pattern: '^https://wp\.test/recipes/'
+fields: [prep_time, total_time, yield, cuisine, diet, rating, author]
+partial_fields: [cook_time]

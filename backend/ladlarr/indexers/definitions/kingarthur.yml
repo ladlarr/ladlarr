@@ -1,0 +1,27 @@
+id: kingarthur
+name: King Arthur Baking
+description: Tested baking recipes from King Arthur's test kitchen — breads, pastry, doughs and fillings.
+base_url: https://www.kingarthurbaking.com
+language: en-US
+rate_limit_seconds: 2
+
+# robots.txt disallows /search/ and /search?query=*, so queries are matched
+# against recipe names in the sitemap (about 2,800 recipes). Recipe pages
+# end in -recipe; the other /recipes/ pages are categories, collections and
+# guides (a handful of old recipes without the suffix are left out with them).
+search:
+  strategy: catalog
+catalog:
+  sitemaps:
+    - https://www.kingarthurbaking.com/sitemap.xml
+  url_pattern: '^https://www\.kingarthurbaking\.com/recipes/[a-z0-9-]+-recipe$'
+  slug_pattern: '/recipes/(?P<slug>[a-z0-9-]+)-recipe$'
+  refresh_hours: 24
+  max_sitemaps: 10
+
+fields: [prep_time, cook_time, total_time, yield, rating, author, image, keywords, published, nutrition]
+
+notes: >
+  King Arthur's ingredient list names its own products (flours, mixes); the
+  lines are kept as written. Its ingredient groups ("Crust", "Filling") are
+  read from the page, so each part of a recipe carries its own ingredients.

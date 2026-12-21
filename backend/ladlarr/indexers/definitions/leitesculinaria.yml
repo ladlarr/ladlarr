@@ -1,0 +1,16 @@
+id: leitesculinaria
+name: Leite's Culinaria
+description: Tested recipes from cookbook authors, edited by David Leite.
+base_url: https://leitesculinaria.com
+language: en-US
+rate_limit_seconds: 2
+
+# The WordPress search API is allowed by robots.txt. Posts that are not
+# recipes (essays, guides) are filtered out by URL.
+search:
+  strategy: wordpress
+  per_page: 20
+  url_pattern: '^https://leitesculinaria\.com/\d+/recipes-[a-z0-9-]+\.html$'
+
+fields: [prep_time, total_time, yield, cuisine, category, nutrition, rating, author, image, keywords, published]
+partial_fields: [cook_time]

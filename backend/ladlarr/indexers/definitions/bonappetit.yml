@@ -1,0 +1,28 @@
+id: bonappetit
+name: Bon Appétit
+description: Recipes from Bon Appétit's test kitchen and contributors.
+base_url: https://www.bonappetit.com
+language: en-US
+rate_limit_seconds: 2
+
+# robots.txt disallows /search, so queries are matched against recipe
+# names from the monthly sitemaps.
+search:
+  strategy: catalog
+catalog:
+  sitemaps:
+    - https://www.bonappetit.com/sitemap.xml
+  url_pattern: '^https://www\.bonappetit\.com/recipe/[a-z0-9-]+$'
+  slug_pattern: '/recipe/(?P<slug>[a-z0-9-]+)$'
+  refresh_hours: 24
+  max_sitemaps: 80
+
+fields: [total_time, yield, rating, author, image, keywords, published]
+partial_fields: [cook_time]
+
+notes: >
+  Bon Appétit publishes times as English text ("1 hour 45 minutes"). Plain
+  durations are read; a time with conditions ("2 hours (plus 6 hours for
+  chilling)") is shown as the site wrote it and not used for time filters.
+  Syndicated Epicurious recipes (epi-syn-) are disallowed by robots.txt and
+  are never catalogued.

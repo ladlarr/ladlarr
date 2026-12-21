@@ -1,0 +1,16 @@
+.git
+.github
+.venv
+**/__pycache__
+**/*.pyc
+.pytest_cache
+frontend/node_modules
+frontend/tsconfig.tsbuildinfo
+backend/ladlarr/static
+backend/tests
+docs
+scripts
+config
+data
+.env
+*.db

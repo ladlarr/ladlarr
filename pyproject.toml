@@ -1,0 +1,44 @@
+[project]
+name = "ladlarr"
+version = "0.1.0"
+description = "An *arr-style recipe finder: search recipe sites, filter by time and equipment, send recipes to Mealie."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12"
+dependencies = [
+  "fastapi>=0.115",
+  "uvicorn[standard]>=0.30",
+  "httpx>=0.27",
+  "pydantic>=2.7",
+  "pyyaml>=6.0",
+  "beautifulsoup4>=4.12",
+  "recipe-scrapers>=15.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-asyncio>=0.23"]
+screenshots = ["playwright>=1.45"]
+
+[project.scripts]
+ladlarr = "ladlarr.__main__:main"
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["backend"]
+include = ["ladlarr*"]
+
+[tool.setuptools.package-data]
+ladlarr = ["indexers/definitions/*.yml", "static/**/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["backend/tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+markers = [
+  "mealie: integration tests against a throwaway Mealie container (needs Docker; opt in with LADLARR_TEST_MEALIE=docker)",
+  "network: tests that contact real recipe sites (opt in with LADLARR_TEST_NETWORK=1)",
+  "smoke: opt-in smoke test against your own Mealie (LADLARR_SMOKE_MEALIE_URL / LADLARR_SMOKE_MEALIE_TOKEN)",
+]

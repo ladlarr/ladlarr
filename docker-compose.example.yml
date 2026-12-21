@@ -1,0 +1,20 @@
+# Copy to docker-compose.yml and adjust. Everything except the variables
+# below is configured in the web UI (http://<host>:5252).
+services:
+  ladlarr:
+    build: .              # builds the image from this repository
+    image: ladlarr:local
+    container_name: ladlarr
+    restart: unless-stopped
+    # Match the owner of ./config on the host (id -u / id -g).
+    user: "1000:1000"
+    ports:
+      - "5252:5252"
+    volumes:
+      - ./config:/config
+    env_file:
+      - .env            # optional; see .env.example
+    environment:
+      # forms = Ladlarr's own login page; external = trust the reverse proxy
+      # in front of it (Authelia, Authentik, ...). The API key works either way.
+      - LADLARR__AUTH__METHOD=forms

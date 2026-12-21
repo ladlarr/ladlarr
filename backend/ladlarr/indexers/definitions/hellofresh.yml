@@ -1,0 +1,36 @@
+id: hellofresh
+name: HelloFresh
+description: Meal-kit recipes from HelloFresh (US). Lists the utensils each recipe needs.
+base_url: https://www.hellofresh.com
+language: en-US
+rate_limit_seconds: 2
+
+# robots.txt disallows the site's own search (/recipes/search/?q*), so
+# Ladlarr matches queries against recipe names in the recipe sitemap
+# (about 17,000 recipes) and fetches only the ones that match.
+search:
+  strategy: catalog
+catalog:
+  sitemaps:
+    - https://www.hellofresh.com/sitemap_recipe_pages.xml
+  url_pattern: '^https://www\.hellofresh\.com/recipes/[a-z0-9-]+-[0-9a-f]{24}$'
+  slug_pattern: '/recipes/(?P<slug>[a-z0-9-]+)-[0-9a-f]{24}$'
+  refresh_hours: 24
+
+# Utensils, difficulty, allergens and HelloFresh's own tags are in the
+# page's data, not its JSON-LD.
+enricher: hellofresh
+
+fields: [total_time, yield, cuisine, category, nutrition, author, image, published,
+         extras.difficulty, extras.allergens, extras.tags]
+# Older recipes (the catalogue goes back to 2013) often lack these.
+partial_fields: [equipment_listed, rating]
+extras:
+  difficulty: Difficulty (HelloFresh's 1-3 scale)
+  allergens: Allergens
+  tags: HelloFresh tags
+
+notes: >
+  Prep time is not offered: HelloFresh's page data has a prepTime that equals
+  the JSON-LD totalTime and a totalTime that does not, so neither can be
+  trusted as prep time. Total time comes from the JSON-LD.

@@ -1,0 +1,11 @@
+id: cattest
+name: Catalog Test Kitchen
+base_url: https://cat.test
+rate_limit_seconds: 3
+search:
+  strategy: catalog
+catalog:
+  sitemaps: [https://cat.test/sitemap.xml]
+  url_pattern: '^https://cat\.test/recipe/[a-z0-9-]+$'
+  slug_pattern: '/recipe/(?P<slug>[a-z0-9-]+)$'
+fields: [total_time, yield, equipment_listed]
