@@ -2,8 +2,8 @@
 # below is configured in the web UI (http://<host>:5252).
 services:
   ladlarr:
-    build: .              # builds the image from this repository
-    image: ladlarr:local
+    image: ghcr.io/ladlarr/ladlarr:latest
+    # build: .            # or build it from a clone of the repository
     container_name: ladlarr
     restart: unless-stopped
     # Match the owner of ./config on the host (id -u / id -g).
@@ -13,7 +13,8 @@ services:
     volumes:
       - ./config:/config
     env_file:
-      - .env            # optional; see .env.example
+      - path: .env      # optional; see .env.example
+        required: false
     environment:
       # forms = Ladlarr's own login page; external = trust the reverse proxy
       # in front of it (Authelia, Authentik, ...). The API key works either way.

@@ -80,19 +80,32 @@ Ladlarr does not work around any of that.
 
 ### Docker (recommended)
 
+Images for `amd64` and `arm64` are published to
+`ghcr.io/ladlarr/ladlarr`: `latest` is the newest release, `0.1.0`/`0.1`
+pin one, and `edge` follows the main branch.
+
 ```sh
-git clone https://github.com/ladlarr/ladlarr.git && cd ladlarr
-cp docker-compose.example.yml docker-compose.yml
-cp .env.example .env          # optional
-mkdir -p config
-docker compose up -d --build
+mkdir -p ladlarr/config && cd ladlarr
+docker run -d --name ladlarr --restart unless-stopped \
+  -p 5252:5252 -v "$PWD/config:/config" --user "$(id -u):$(id -g)" \
+  ghcr.io/ladlarr/ladlarr:latest
 ```
 
 Open `http://<host>:5252`. The first visit asks you to create the login.
 
+Or with Compose, using
+[`docker-compose.example.yml`](docker-compose.example.yml):
+
+```sh
+mkdir -p ladlarr/config && cd ladlarr
+curl -fsSLo docker-compose.yml https://raw.githubusercontent.com/ladlarr/ladlarr/main/docker-compose.example.yml
+docker compose up -d
+```
+
 `config/` holds the database (`ladlarr.db`) and any custom indexer
-definitions. The container runs as UID 1000; change `user:` in the compose
-file to match whoever owns `config/` on the host.
+definitions. The container runs as UID 1000 by default; set `user:` in the
+compose file (or `--user`) to whoever owns `config/` on the host. To build the
+image yourself instead, clone the repository and run `docker build -t ladlarr .`.
 
 ### From source
 

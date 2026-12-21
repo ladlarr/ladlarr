@@ -8,7 +8,9 @@ ARG NODE_IMAGE=node:22-alpine
 ARG PYTHON_IMAGE=python:3.12-slim
 
 # ---- web UI ---------------------------------------------------------------
-FROM ${NODE_IMAGE} AS ui
+# The UI is plain static files, so build it once on the build machine even
+# when the image targets another architecture.
+FROM --platform=$BUILDPLATFORM ${NODE_IMAGE} AS ui
 WORKDIR /src/frontend
 COPY frontend/package.json frontend/package-lock.json ./
 RUN npm ci --no-audit --no-fund
