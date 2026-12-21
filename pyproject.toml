@@ -15,6 +15,10 @@ dependencies = [
   "recipe-scrapers>=15.0",
 ]
 
+[project.urls]
+Homepage = "https://github.com/JoshuaDup/ladlarr"
+Issues = "https://github.com/JoshuaDup/ladlarr/issues"
+
 [project.optional-dependencies]
 dev = ["pytest>=8", "pytest-asyncio>=0.23"]
 screenshots = ["playwright>=1.45"]

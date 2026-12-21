@@ -81,7 +81,7 @@ Ladlarr does not work around any of that.
 ### Docker (recommended)
 
 ```sh
-git clone <this repository> ladlarr && cd ladlarr
+git clone https://github.com/JoshuaDup/ladlarr.git && cd ladlarr
 cp docker-compose.example.yml docker-compose.yml
 cp .env.example .env          # optional
 mkdir -p config
